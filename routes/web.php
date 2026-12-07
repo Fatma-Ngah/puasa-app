@@ -6,7 +6,7 @@ use App\Http\Controllers\PuasaController;
 use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route(auth()->check() ? 'dashboard' : 'login');
 });
 
 Route::get('/dashboard', DashboardController::class)
