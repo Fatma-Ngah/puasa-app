@@ -23,7 +23,19 @@
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Jumlah catatan</p><p class="mt-2 text-3xl font-bold tracking-tight">{{ number_format($puasas->count()) }} <span class="text-sm font-normal tracking-normal text-slate-500">rekod</span></p></div>
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Hari telah diganti</p><p class="mt-2 text-3xl font-bold tracking-tight text-emerald-800">{{ number_format($puasas->sum('telah_ganti')) }} <span class="text-sm font-normal tracking-normal text-slate-500">hari</span></p></div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Tahun direkodkan</p><p class="mt-2 text-3xl font-bold tracking-tight">{{ $puasas->pluck('tahun')->unique()->count() }} <span class="text-sm font-normal tracking-normal text-slate-500">tahun</span></p></div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p class="text-sm text-slate-500">Hari diganti mengikut tahun puasa</p>
+            <dl class="mt-2 divide-y divide-slate-100">
+                @forelse ($puasas->groupBy('tahun')->sortKeys() as $tahun => $rekodTahunan)
+                    <div class="flex items-center justify-between gap-3 py-2">
+                        <dt class="font-semibold text-slate-700">{{ $tahun }}</dt>
+                        <dd class="font-bold text-emerald-800">{{ number_format($rekodTahunan->sum('telah_ganti')) }} <span class="text-sm font-normal text-slate-500">hari</span></dd>
+                    </div>
+                @empty
+                    <div class="py-2 text-sm text-slate-500">Belum ada rekod puasa.</div>
+                @endforelse
+            </dl>
+        </div>
     </div>
 
     <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="senarai-rekod">
